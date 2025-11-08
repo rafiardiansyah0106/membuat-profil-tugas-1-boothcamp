@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Profil</title>
+
+  <!-- Import CSS -->
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/navbar.css">
+  <link rel="stylesheet" href="css/hero.css">
+  <link rel="stylesheet" href="css/about.css">
+  <link rel="stylesheet" href="css/skills.css">
+  <link rel="stylesheet" href="css/contact.css">
+  <link rel="stylesheet" href="css/footer.css">
+</head>
+
+<body>
+  <div id="navbar"></div>
+  <div id="home"></div>
+  <div id="about"></div>
+  <div id="skills"></div>
+  <div id="contact"></div>
+  <div id="footer"></div>
+
+  <script>
+    const sections = ["navbar", "hero", "about", "skills", "contact", "footer"];
+
+    sections.forEach(id => {
+      fetch(`components/${id}.html`)
+        .then(response => response.text())
+        .then(html => {
+          if (id === "hero") {
+            document.getElementById("home").innerHTML = html;
+          } else {
+            document.getElementById(id).innerHTML = html;
+          }
+        })
+        .catch(err => console.error(`Gagal memuat ${id}:`, err));
+    });
+  </script>
+</body>
+</html>
